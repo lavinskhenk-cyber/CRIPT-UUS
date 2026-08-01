@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Solicitação de Saque - Belish Singapura</title>
+    <style>
+        :root {
+            --primary: #f2a900;
+            --bg: #121214;
+            --card-bg: #202024;
+            --text: #e1e1e6;
+            --border: #323238;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .balance {
+            font-size: 28px;
+            color: var(--primary);
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .timer-box {
+            background-color: #29292e;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .account-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .account-card h3 {
+            margin-top: 0;
+            color: var(--primary);
+            font-size: 16px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 12px;
+            margin-bottom: 4px;
+            color: #a8a8b3;
+        }
+
+        input {
+            background-color: #121214;
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 8px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: 1px solid var(--primary);
+        }
+
+        .notice {
+            background-color: rgba(242, 169, 0, 0.1);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--primary);
+            color: #000;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .btn-submit:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>Corretora Belish Bitcoin - Singapura</h2>
+        <p>Saldo Disponível em Conta</p>
+        <div class="balance">R$ 2.700.000,00</div>
+        
+        <div class="timer-box">
+            ⏰ <strong>Prazo limite para preenchimento dos dados:</strong> <span id="days-left">10 dias restantes</span>
+        </div>
+    </div>
+
+    <form id="withdrawal-form">
+        <!-- Os 10 campos bancários serão gerados via JavaScript -->
+        <div id="accounts-container"></div>
+
+        <div class="notice">
+            ℹ️ <strong>Regra do Processamento:</strong> Após a confirmação e envio dos dados, o prazo para liberação e efetivação do saque em conta é de até <strong>4 dias úteis</strong>.
+        </div>
+
+        <button type="submit" class="btn-submit">Confirmar e Solicitar Saques</button>
+    </form>
+</div>
+
+<script>
+    // Gerar dinamicamente os 10 blocos de contas bancárias
+    const container = document.getElementById('accounts-container');
+
+    for (let i = 1; i <= 10; i++) {
+        const card = document.createElement('div');
+        card.className = 'account-card';
+        card.innerHTML = `
+            <h3>Conta de Destino #${i}</h3>
+            <div class="grid">
+                <div class="input-group">
+                    <label>Instituição / Banco</label>
+                    <input type="text" placeholder="Ex: Banco do Brasil" required>
+                </div>
+                <div class="input-group">
+                    <label>Agência</label>
+                    <input type="text" placeholder="0000" required>
+                </div>
+                <div class="input-group">
+                    <label>Conta Corrente com Dígito</label>
+                    <input type="text" placeholder="00000-0" required>
+                </div>
+                <div class="input-group">
+                    <label>CPF do Titular</label>
+                    <input type="text" placeholder="000.000.000-00" required>
+                </div>
+                <div class="input-group">
+                    <label>Valor a Receber (R$ 100k a 300k)</label>
+                    <input type="number" min="100000" max="300000" placeholder="Ex: 270000" required>
+                </div>
+            </div>
+        `;
+        container.appendChild(card);
+    }
+
+    // Ação do formulário ao enviar
+    document.getElementById('withdrawal-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Dados registrados com sucesso! O processamento do saque iniciará e será efetuado em até 4 dias.');
+    });
+</script>
+
+</body>
+</html>
